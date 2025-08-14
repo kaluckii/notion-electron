@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Notion Wrapper</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+    .titlebar {
+      height: 32px;
+      background: #080808;
+      -webkit-app-region: drag;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 10px;
+      gap: 10px;
+    }
+    .btn {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: none;
+      -webkit-app-region: no-drag;
+      cursor: pointer;
+      transition: opacity 0.2s ease-in-out;
+    }
+    .close { background: #ff9b9b; }
+    .minimize { background: #facc15; }
+    .maximize { background: #4ade80; }
+
+    .btn:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <button class="btn minimize" onclick="electronWindow.minimize()"></button>
+    <button class="btn maximize" onclick="electronWindow.maximize()"></button>
+    <button class="btn close" onclick="electronWindow.close()"></button>
+  </div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "name": "notion-electron",
+  "version": "0.5.0",
+  "main": "src/main.js",
+  "description": "Electron wrapper for Notion",
+  "homepage": "https://kaluckii.com/notion",
+  "author": { "name": "Ilya Kaluckii", "email": "ilykaluckii@gmail.com" },
+  "license": "ISC",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "build": "electron-builder",
+    "build:fedora": "electron-builder --linux rpm --publish=never"
+  },
+  "build": {
+    "appId": "com.notion.wrapper",
+    "productName": "Notion",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "renderer.html",
+      "notion.png",
+      "extension/**/*"
+    ],
+    "extraResources": [
+      { "from": "extension", "to": "extension" },
+      { "from": "notion.ico", "to": "notion.ico" }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "notion.ico"
+    },
+    "linux": {
+      "target": ["rpm"],
+      "category": "Utility",
+      "icon": "notion.png",
+      "artifactName": "${name}-${version}-${arch}.${ext}",
+      "maintainer": "Ilya Kaluckii <ilykaluckii@gmail.com>",
+      "vendor": "Notion"
+    }
+  },
+  "devDependencies": {
+    "electron": "^37.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "packageManager": "pnpm@10.14.0"
+}
